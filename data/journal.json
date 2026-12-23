@@ -1,0 +1,14 @@
+[
+ {
+  "date": "2026-12-23",
+  "volet": "site",
+  "fr": {
+   "titre": "DossierNWT démarre",
+   "texte": "Le site présente les 19 député·e·s et les 7 membres du Conseil exécutif des Territoires du Nord-Ouest, tirés du plan officiel de la Chambre. Il n’y a pas de partis. Le site de l’Assemblée limite les lectures automatiques : les projets de loi et les votes ne sont pas encore là."
+  },
+  "en": {
+   "titre": "DossierNWT is starting up",
+   "texte": "The site presents the 19 MLAs and the 7 members of the Executive Council of the Northwest Territories, taken from the official Chamber seating plan. There are no parties. The Assembly’s website limits automated reading: the bills and votes are not here yet."
+  }
+ }
+]

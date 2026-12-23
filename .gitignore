@@ -1,0 +1,8 @@
+.env
+api.env
+node_modules/
+.claude/settings.local.json
+
+# Cache des sources (PDF et Word de ntlegislativeassembly.ca), relus au besoin.
+data/textes/
+data/cache/

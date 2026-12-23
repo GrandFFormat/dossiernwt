@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<!-- Mesure : Vercel Web Analytics, sans témoin. Pas de Google Analytics. -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+/* La langue, avant d'afficher quoi que ce soit — EXACTEMENT la décision de langueDeDepart
+   (commun/dq.js) : « ?lang=en » dans l'adresse, sinon le choix gardé dans dvq:langue (commun à
+   tout le site) ; en revenant par Précédent ou Suivant, le choix gardé passe avant l'adresse.
+   En anglais, la page reste cachée le temps que dq.js la traduise : 1,5 s au plus, même s'il
+   échoue. lang="en" n'est posé qu'au moment de traduire (dq.js) : si la traduction n'arrive pas,
+   la page française ne s'annonce pas en anglais.
+   Tout est dans une fonction : une variable globale ici entrerait en collision avec les
+   déclarations de dq.js et le ferait planter en entier. */
+(function(){
+  try{
+    var valide = function(l){ return l === 'en' || l === 'fr'; };
+    var gardee = null;
+    try{ gardee = localStorage.getItem('dvq:langue'); }catch(e){}
+    var q = new URLSearchParams(location.search).get('lang');
+    var nav = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+    var parHistorique = !!nav && nav.type === 'back_forward';
+    var choix = (parHistorique && valide(gardee)) ? gardee : (valide(q) ? q : gardee);
+    if(choix !== 'en') return;
+    var racine = document.documentElement;
+    racine.classList.add('dq-en');
+    setTimeout(function(){ racine.classList.add('dq-pret'); }, 1500);
+  }catch(e){}
+})();
+</script>
+<title>Lexique de l’Assemblée législative — DossierNWT</title>
+<meta name="description" content="Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.">
+<link rel="canonical" href="https://dossiernwt.ca/lexique">
+<link rel="alternate" hreflang="fr-CA" href="https://dossiernwt.ca/lexique">
+<link rel="alternate" hreflang="en-CA" href="https://dossiernwt.ca/en/glossary">
+<link rel="alternate" hreflang="x-default" href="https://dossiernwt.ca/lexique">
+<!-- Plus de <link rel="alternate"> vers /feed.xml : le flux RSS est réservé aux abonné·e·s depuis le
+     21 oct. 2026 (api/feed.js), chacun avec son adresse personnelle dans Mon dossier. -->
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0E4FC1">
+
+<!-- Open Graph (aperçu au partage : Facebook, LinkedIn, iMessage…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DossierNWT">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Lexique de l’Assemblée législative — DossierNWT">
+<meta property="og:description" content="Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.">
+<meta property="og:url" content="https://dossiernwt.ca/lexique">
+<meta property="og:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="DossierNWT — veille citoyenne de l’Assemblée législative des Territoires du Nord-Ouest">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Lexique de l’Assemblée législative — DossierNWT">
+<meta name="twitter:description" content="Première lecture, sanction, vote nominatif, gouvernement de consensus : le vocabulaire de l’Assemblée législative des T.N.‑O. expliqué simplement.">
+<meta name="twitter:image" content="https://dossiernwt.ca/dossiernwt-partage.png">
+
+<link rel="icon" type="image/svg+xml" href="/commun/nt.svg">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/commun/nt-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/commun/nt-512.png">
+<link rel="apple-touch-icon" href="/commun/nt-512.png">
+
+<!-- Données structurées (aide Google à comprendre le site) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://dossiernwt.ca/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Lexique",
+      "item": "https://dossiernwt.ca/lexique"
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="/commun/dq.css">
+<!-- Le design des Territoires du Nord-Ouest (nt.css), posé par-dessus dq.css. Il apporte ses polices
+     (Barlow, servies par le site, commun/polices/) : plus rien n'est chargé chez Google Fonts. -->
+<link rel="stylesheet" href="/commun/nt.css">
+</head>
+<body data-page="lexique" data-donnees="stats">
+<a class="saut-contenu" href="#contenu" data-i18n="saut.contenu">Aller au contenu</a>
+
+<!-- Ticker brutaliste : bande noire défilante — contenu rempli avec les VRAIES
+     données par renderTicker() (appelé une fois les datasets chargés). -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span class="ticker-text" id="tickerA">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+    <span class="ticker-text" id="tickerB">● DossierNWT — site citoyen indépendant · vraies données publiques&nbsp;&nbsp;&nbsp;</span>
+  </div>
+</div>
+
+<div id="dq-topbar">
+<header class="top">
+  <div class="brand">
+    <div class="brand-text" role="button" tabindex="0" aria-label="Retour à l'aperçu" onclick="goToTab('apercu')">
+      <!-- Volontairement un div, et non un titre de niveau 1 : le nom du site se
+           répète sur chaque page, alors que le titre de niveau 1 doit annoncer
+           le sujet de LA page. C'est le titre de une de la vue active qui joue
+           ce rôle, et le générateur de pages de section s'en assure.
+           (Pas de balise écrite en toutes lettres dans ce commentaire : elle
+           fausserait les outils qui comptent les titres à l'expression
+           régulière.) -->
+      <div class="brand-title">Dossier<span class="brand-blue">NWT</span></div>
+      <p>Qui siège, qui légifère, qui vote quoi</p>
+    </div>
+    <!-- Feuille d'érable : passerelle vers le site fédéral DossierCanada.
+         Flippe jaune ↔ rouge toutes les 20 s (voir le script plus bas). -->
+    <a class="maple-flip" id="mapleFlip" role="button" tabindex="0"
+       title="Aller au site fédéral — DossierCanada"
+       aria-label="Aller au site fédéral — DossierCanada"
+       onclick="goToFederal(event)">
+      <svg viewBox="-2015 -2000 4030 4030" aria-hidden="true"><path fill="currentColor" d="m-90 2030 45-863a95 95 0 0 0-111-98l-859 151 116-320a65 65 0 0 0-20-73l-941-762 212-99a65 65 0 0 0 34-79l-186-572 542 115a65 65 0 0 0 73-38l105-247 423 454a65 65 0 0 0 111-57l-204-1052 327 189a65 65 0 0 0 91-27l332-652 332 652a65 65 0 0 0 91 27l327-189-204 1052a65 65 0 0 0 111 57l423-454 105 247a65 65 0 0 0 73 38l542-115-186 572a65 65 0 0 0 34 79l212 99-941 762a65 65 0 0 0-20 73l116 320-859-151a95 95 0 0 0-111 98l45 863z"/></svg>
+    </a>
+    <!-- LES VILLES, EN PASTILLE (Martin, 9 novembre 2026). Elle était devenue un onglet le
+         7 novembre. Deux raisons de la ramener ici : ce menu ne mène pas à une section du site
+         mais à d'AUTRES sites, et dans la barre il vivait à l'intérieur d'un conteneur qui défile
+         (nav.tabs, overflow-x:auto). Or overflow-x:auto force overflow-y:auto : le panneau qui
+         descend sous la barre était découpé, donc invisible, et son débordement faisait
+         apparaître une barre de défilement grise en travers des onglets. Hors de la barre, le
+         conflit n'existe pas. -->
+    <details class="villes-menu" id="villesMenu">
+      <summary class="city-flip nav-villes" title="Les volets municipaux" aria-label="Les volets municipaux">
+        <span data-i18n="nav.villes">Villes</span>
+      </summary>
+      <ul>
+        <!-- Territoires du Nord-Ouest : aucun volet de ville pour l'instant. -->
+        <li class="villes-rtv"><a id="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a></li>
+      </ul>
+    </details>
+    <!-- Les volets municipaux (DossierVille) : un bouton « Villes » qui ouvre la liste.
+         Vrais liens <a href> : le clavier, le clic du milieu et « ouvrir dans un
+         nouvel onglet » fonctionnent sans une ligne de code. La barre oblique finale
+         est OBLIGATOIRE — sans elle, les chemins relatifs du volet (assets/, data/)
+         se résolvent depuis la racine du site. Plus de rel="nofollow" depuis le
+         21 sept. 2026 : les volets sont ouverts aux moteurs de recherche. Le chemin dit /quebec/ : c'est la
+         liste, sous « Villes », qui dit qu'il s'agit de la ville. -->
+  </div>
+  <!-- Nav DANS la ligne du header (maquette : logo | menu | contrôles sur
+       UNE seule rangée). Sur mobile, le nav devient le panneau plein écran
+       du hamburger (position:fixed), peu importe où il vit dans le DOM. -->
+  <nav class="tabs">
+    <div class="close-menu" id="closeMenuBtn"><span data-i18n="nav.close">Fermer</span> ✕</div>
+    <!-- De vrais liens, pas des <button> : un moteur de recherche ne suit pas un bouton, et
+         /ministres, /projets-de-loi, /votes et /lexique n'avaient aucun lien qu'il puisse suivre. -->
+    <a href="/" data-view="apercu"><span class="n">01</span><span data-i18n="nav.apercu">Aperçu</span></a>
+    <a href="/ministres" data-view="ministres"><span class="n">02</span><span data-i18n="nav.ministres">Ministres</span></a>
+    <a href="/projets-de-loi" data-view="projets"><span class="n">03</span><span data-i18n="nav.projets">Projets de loi</span></a>
+    <!-- Votes a quitté la barre le 30 oct. 2026 : les votes vivent dans les cartes des projets de
+         loi, et /votes reste lié du pied de page et de la page des projets. -->
+    <a class="active" aria-current="page" href="/lexique" data-view="lexique"><span class="n">04</span><span data-i18n="nav.lexique">Lexique</span></a>
+    <a href="/mon-dossier" data-view="mondossier" class="nav-mondossier"><span class="n">★</span><span data-i18n="nav.mondossier">Mon dossier</span></a>
+    <!-- Le menu des villes a quitté la barre d'onglets le 9 novembre 2026 : il est redevenu la
+         pastille à côté du nom du site, comme chez DossierQuébec. Voir .brand plus haut. -->
+  </nav>
+  <div class="header-ctrls">
+    <a class="lien-benevoles" href="/benevoles" aria-label="S’impliquer / Get involved" title="S’impliquer / Get involved"><img class="paix-clair" src="/commun/paix-plein.svg" alt="" width="21" height="22"><img class="paix-sombre" src="/commun/paix-contour.svg" alt="" width="21" height="22"></a>
+    <div class="font-size-ctrl" id="fontSizeCtrl">
+      <button id="fontMinus" aria-label="Réduire le texte">A−</button>
+      <span id="fontPct">100%</span>
+      <button id="fontPlus" aria-label="Agrandir le texte">A+</button>
+    </div>
+    <!-- Aucun contenu textuel : l'icône est dessinée en CSS. Le nom accessible
+         vient donc entièrement de aria-label, que le JS tient à jour. -->
+    <button class="theme-toggle" id="themeToggle" aria-pressed="false" aria-label="Passer au thème sombre" title="Passer au thème sombre"></button>
+    <button class="lang-toggle" id="langToggle">English</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+</div>
+
+<script>
+/* Bascule le bloc logo+menu en mode compact après un peu de défilement.
+   Hystérésis (80 vs 20) pour éviter le clignotement autour du seuil. */
+(function(){
+  var bar = document.getElementById('dq-topbar');
+  var compact = false;
+  function onScroll(){
+    var y = window.scrollY;
+    if(!compact && y > 80){ compact = true; bar.classList.add('compact'); }
+    else if(compact && y < 20){ compact = false; bar.classList.remove('compact'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+// Ouvre le site fédéral DossierCanada dans un nouvel onglet.
+function goToFederal(evt){
+  if(evt) evt.stopPropagation();
+  window.open('https://dossiercanada.ca/', '_blank', 'noopener');
+}
+// Feuille d'érable : flippe jaune ↔ rouge toutes les 20 secondes.
+(function(){
+  var leaf = document.getElementById('mapleFlip');
+  if(!leaf) return;
+  setInterval(function(){ leaf.classList.toggle('is-red'); }, 20000);
+})();
+
+// Menu « Villes » : compte les clics vers chaque volet municipal (événement
+// personnalisé Vercel Web Analytics — onglet « Events » du tableau de bord), et
+// referme le menu quand on clique ailleurs ou qu'on appuie sur Échap.
+(function(){
+  var menu = document.getElementById('villesMenu');
+  if(!menu) return;
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      if(window.va) window.va('event', { name: 'clic_icone_ville', data: { ville: a.getAttribute('href') } });
+    });
+  });
+  document.addEventListener('click', function(e){ if(menu.open && !menu.contains(e.target)) menu.open = false; });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && menu.open){ menu.open = false; menu.querySelector('summary').focus(); } });
+})();
+</script>
+
+<div class="app" id="contenu" tabindex="-1">
+
+  <!-- APERÇU -->
+  <section class="view active" id="view-lexique">
+    <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="/" data-i18n="fil.accueil">Accueil</a><span class="sep" aria-hidden="true">›</span><span aria-current="page" data-i18n="fil.lexique">Lexique</span></nav>
+    <!-- Hero de vue (refonte brutaliste) -->
+    <div class="view-hero">
+      <h1 class="hero-h1 hero-h1-md">
+        <span class="hero-sujet" data-i18n="sujet.lexique">Lexique de l’Assemblée législative</span>
+        <span data-i18n="lexhero.l1">Le jargon,</span>
+        <span class="hero-outline" data-i18n="lexhero.l2">décodé.</span>
+      </h1>
+      <p class="view-hero-sub" data-i18n="lexhero.sub">« Première lecture », « comité plénier », « sanction »… L’Assemblée a son vocabulaire. <b>Ici, chaque terme est expliqué comme à un·e ami·e.</b></p>
+    </div>
+
+    <!-- Connexion — remontee tout en haut de Lexique -->
+    <div class="section-head" id="sec-compte"><div><h2 data-i18n="h.compte">Compte</h2></div></div>
+    <!-- Contenu de départ = la branche « non connecté » de renderAccountBox() (commun/dq.js), qui le
+         remplace : la boîte a sa hauteur finale dès le premier affichage (CLS). Désactivé tant que
+         la connexion n'est pas prête : un clic avant ce moment enverrait un lien dont la
+         confirmation s'écrirait dans des éléments déjà remplacés. -->
+    <div class="account-box" id="accountBox">
+      <div class="account-row">
+        <input type="email" id="accountEmailInput" placeholder="Votre courriel" disabled>
+        <button class="account-btn" id="magicLinkBtn" onclick="handleMagicLinkClick()" disabled>Envoyer un lien de connexion</button>
+      </div>
+      <div class="account-note" id="accountStatusNote">Connectez-vous pour synchroniser les ministres, député·e·s et projets de loi que vous suivez entre vos appareils.</div>
+    </div>
+    <div id="adminFlagCounts"></div>
+    <!-- Les messages de « Ce qui vous préoccupe », admins seulement (renderAdminPreoccupations). -->
+    <div id="adminPreoccupations"></div>
+
+    <div class="quick-nav" id="quickNavLexique">
+      <span class="quick-nav-label" data-i18n="quicknav.label">Aller à :</span>
+      <a data-jump="sec-personnes" data-i18n="quicknav.personnes">Qui gravite autour</a>
+      <a data-jump="sec-lobby" data-i18n="quicknav.lobby">Lobbyisme</a>
+      <a data-jump="sec-lexique" data-i18n="quicknav.lexiqueitem">Lexique</a>
+      <a data-jump="sec-apropos" data-i18n="quicknav.apropos">D'où viennent ces données</a>
+    </div>
+
+    <div class="section-head" id="sec-personnes"><div><h2 data-i18n="h.personnes">Qui gravite autour de l'Assemblée</h2><div class="sub" data-i18n="pers.sub">Les rôles publics à ne pas confondre avec ceux des ministres</div></div></div>
+
+    <div id="body-personnes">
+
+    <div class="role-group-title" data-i18n="pers.g1">À l'intérieur de l'Assemblée</div>
+    <!-- #role-presidence : la légende de la présence aux votes (page Ministres) y renvoie (Martin, 22 sept. 2026).
+         T.N.‑O. (23 déc. 2026) : huit postes lus un par un sur une source officielle (Hugette). Intégrité : la Gazette,
+         partie I, nomination A-305-2026. Le poste d'adjoint au commissaire (Abbie Crook) n'est pas ici :
+         sa date d'entrée en poste n'a pas été trouvée. -->
+    <div class="role-card" id="role-presidence">
+      <div>
+        <div class="role" data-i18n="pers.1.role">Présidence de l’Assemblée législative (Speaker)</div>
+        <h3>Shane Thompson</h3>
+        <p data-i18n="pers.1.desc">Préside les débats et y fait respecter l’ordre. Représente la circonscription de Nahendeh. Ce sont les député·e·s qui choisissent, parmi les membres de l’Assemblée, la personne qui préside.</p>
+        <p class="role-source"><a href="https://www.ntlegislativeassembly.ca/meet-members/mla/shane-thompson" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+    </div>
+    <div class="role-group-title" data-i18n="pers.g2">Le ou la commissaire</div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.2.role">Commissaire des Territoires du Nord-Ouest</div>
+        <h3>Gerald W. Kisoun</h3>
+        <p data-i18n="pers.2.desc">Assermentation le 14 mai 2024 à Inuvik. Représente le gouvernement fédéral, ouvre les sessions de l’Assemblée et donne la sanction aux projets de loi. Une province a plutôt une lieutenante-gouverneure ou un lieutenant-gouverneur, qui représente le Roi.</p>
+        <p class="role-source"><a href="https://www.commissioner.gov.nt.ca/en/role-commissioner" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a> · <a href="https://gnwt.ca/newsroom/premier-simpson-congratulates-northwest-territories-commissioner-gerry-kisoun" target="_blank" rel="noopener" data-i18n="pers.2.source2">Assermentation →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.2.badge">Sanction des lois</span>
+    </div>
+    <div class="role-group-title" data-i18n="pers.g3">Les bureaux indépendants</div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.3.role">Vérificatrice générale du Canada</div>
+        <h3>Karen Hogan</h3>
+        <p data-i18n="pers.3.desc">Audite le gouvernement des Territoires du Nord-Ouest et fait rapport à l’Assemblée. C’est le bureau du vérificateur général du Canada qui fait ce travail ici. En poste depuis 2020.</p>
+        <p class="role-source"><a href="https://www.canada.ca/en/auditor-general/about-us.html" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.4.role">Protectrice du citoyen (Ombud)</div>
+        <h3>Krista Carnogursky</h3>
+        <p data-i18n="pers.4.desc">Enquête sur les plaintes d’injustice visant l’administration territoriale. En poste depuis le 1<sup>er</sup> juillet 2024, pour cinq ans.</p>
+        <p class="role-source"><a href="https://nwtombud.ca/about/meet-the-ombud/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.5.role">Direction générale des élections (Élections TNO)</div>
+        <h3>Stephen Dunbar</h3>
+        <p data-i18n="pers.5.desc">Dirige les élections générales, les élections partielles et les référendums. En poste depuis le 25 novembre 2021. Les mandats durent quatre ans.</p>
+        <p class="role-source"><a href="https://www.electionsnwt.ca/en/chief-electoral-officer" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.6.role">Commissaire à l’intégrité</div>
+        <h3>David Phillip Jones</h3>
+        <p data-i18n="pers.6.desc">Applique les règles sur les conflits d’intérêts et la conduite des député·e·s. Nomination en vigueur le 3 juin 2026, pour quatre ans.</p>
+        <p class="role-source"><a href="https://gnwt.ca/sites/default/files/documents/07_1.pdf" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.7.role">Commissaire à l’information et à la protection de la vie privée</div>
+        <h3>Andrew E. Fox</h3>
+        <p data-i18n="pers.7.desc">Révise les refus d’accès à l’information et les plaintes sur la vie privée. En poste depuis le 23 novembre 2020. Un deuxième mandat de cinq ans a commencé le 23 novembre 2025 (Gazette des Territoires du Nord-Ouest, A-519-2025).</p>
+        <p class="role-source"><a href="https://oipc-nt.ca/about/privacy-commissioner/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+    <div class="role-card">
+      <div>
+        <div class="role" data-i18n="pers.8.role">Commissaire aux langues par intérim</div>
+        <h3>Krista Carnogursky</h3>
+        <p data-i18n="pers.8.desc">Enquête sur les manquements à la Loi sur les langues officielles, qui en reconnaît onze : l’anglais, le chipewyan, le cri, l’esclave du Nord, l’esclave du Sud, le français, le gwich’in, l’inuinnaqtun, l’inuktitut, l’inuvialuktun et le tłı̨chǫ. Assure l’intérim depuis le 10 janvier 2025.</p>
+        <p class="role-source"><a href="https://olc-nt.ca/about/commissioner/" target="_blank" rel="noopener" data-i18n="pers.source">Source officielle →</a></p>
+      </div>
+      <span class="role-badge" data-i18n="pers.badge.designee">Bureau indépendant</span>
+    </div>
+
+    <div class="info-box" data-i18n="pers.info">Ces personnes exercent des fonctions publiques officielles et sont nommées selon un processus prévu par la loi — c'est en cela que l'information ci-dessus est publique. Ça ne veut pas dire que tout ce qui les concerne devient public : je m'en tiens ici à leur fonction officielle, comme pour tout le reste du site.</div>
+    </div>
+
+    <div class="band band-yellow bleed" id="band-suggest">
+      <div class="suggest-inner">
+        <div>
+          <h2 data-i18n="suggest.h">Un mot vous échappe ?</h2>
+          <p data-i18n="suggest.p">Si vous avez buté sur un terme en lisant un projet de loi ou un vote, d'autres aussi. Suggérez-le sur la page Facebook et il sera ajouté avec une définition en langage clair.</p>
+        </div>
+        <a class="suggest-cta" href="https://www.facebook.com/dossierquebec" target="_blank" rel="noopener" data-i18n="suggest.cta">✉ Suggérer un terme</a>
+      </div>
+    </div>
+
+    <div class="section-head" id="sec-lobby"><div><h2 data-i18n="h.lobby">Le lobbyisme</h2><div class="sub" data-i18n="lobby.sub">Qui parle aux ministres — ce qui est public et ce qui ne l’est pas</div></div></div>
+    <div class="info-box" style="scroll-margin-top:12px;">
+      <p data-i18n="lobby.body" style="margin:0 0 8px;"><b>Nous n’avons trouvé aucun registre des lobbyistes aux Territoires du Nord-Ouest.</b> Nous n’avons pas non plus trouvé de loi sur le lobbyisme dans la liste officielle des lois, qui date du 1<sup>er</sup> décembre 2023. Si un registre existe, écrivez-nous : nous l’ajouterons.</p>
+      <p data-i18n="lobby.note" style="margin:0 0 10px; color:var(--slate); font-size:12.5px;">Ce que nous avons trouvé : la Loi sur l’Assemblée législative et le Conseil exécutif interdit à un·e député·e de faire, contre paiement, des représentations pour quelqu’un d’autre au sujet d’un contrat ou d’un avantage du gouvernement ou d’une affaire liée à ses fonctions (article 78). Le gouvernement publie aussi les rencontres des ministres avec des personnes et des groupes de l’extérieur.</p>
+      <div style="font-size:12.5px;"><a href="https://engage.eia.gov.nt.ca/en/meeting-registry/" target="_blank" rel="noopener" style="color:var(--gold);" data-i18n="lobby.link1">Le registre des rencontres des ministres ↗</a></div>
+    </div>
+
+    <div class="section-head" id="sec-lexique"><div><h2 data-i18n="h.lexique">Lexique du jargon parlementaire</h2><div class="sub" data-i18n="h.lexique.sub">Pour comprendre le reste du site sans avoir fait un cours de science politique</div></div></div>
+
+    <div id="body-lexique">
+
+    <dl>
+      <div class="lexique-item" id="etapes">
+        <dt data-i18n="lex.1.t">Projet de loi</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.1.d">Le texte qu'un·e député·e ou le gouvernement soumet à l'Assemblée pour qu'il devienne une loi. Il devient une vraie loi seulement une fois adopté puis sanctionné.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.17.t">Première lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.17.d">Le dépôt officiel du projet de loi à l’Assemblée. À partir de là, son texte est connu et il peut avancer vers la deuxième lecture.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.2.t">Deuxième lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.2.d">L'Assemblée débat de l'idée générale du projet de loi et vote pour dire si elle l'accepte, avant d'en étudier le détail article par article.</dd>
+      </div>
+      <div class="lexique-item" id="etape-etude">
+        <dt data-i18n="lex.3.t">Étude en comité</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.3.d">L’étape où le projet de loi est passé au peigne fin. Après la deuxième lecture, il va le plus souvent à un comité permanent, un petit groupe de député·e·s qui l’étudie et peut proposer des changements. Il revient ensuite devant toute l’Assemblée, réunie en comité plénier.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.18.t">Comité plénier</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.18.d">Toute l’Assemblée réunie en comité, pour étudier un projet de loi ou un autre sujet dans le détail. En anglais : « Committee of the Whole ».</dd>
+      </div>
+      <div class="lexique-item" id="etape-adoption">
+        <dt data-i18n="lex.4.t">Troisième lecture</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.4.d">Le vote final de l'Assemblée sur l'ensemble du projet de loi, une fois l'étude en comité terminée.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.5.t">Sanction</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.5.d">La toute dernière étape : la ou le commissaire des Territoires du Nord-Ouest donne sa sanction et le projet de loi devient une loi. Dans une province, ce rôle revient à la lieutenante-gouverneure ou au lieutenant-gouverneur.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.6.t">Comité</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.6.d">Un groupe plus restreint de député·e·s qui étudie un sujet ou un projet de loi en profondeur, peut entendre des expert·e·s et des citoyen·ne·s, puis fait rapport à l'Assemblée au complet.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.14.t">Mémoire (en comité)</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.14.d">Un texte qu’un organisme, une entreprise ou un·e citoyen·ne soumet à un comité de l’Assemblée pour dire ce qu’il pense d’un projet de loi ou d’un sujet à l’étude : ce qu’il appuie, ce qu’il faudrait changer, ce qui l’inquiète. Les auteur·e·s sont parfois invité·e·s à venir le présenter devant les député·e·s.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.15.t">Mémoire ou lobbyisme?</dt>
+        <span class="lex-badge cat-proc" data-i18n="lexcat.proc">Processus</span>
+        <dd data-i18n="lex.15.d">Les deux cherchent à influencer une décision, pas de la même façon. Le <b>mémoire</b> est une prise de position publique, dans le cadre officiel d’un comité : on sait qui parle et sur quel sujet. Le <b>lobbyisme</b> se fait en privé : rencontres, appels ou courriels auprès d’un·e ministre, d’un cabinet ou de fonctionnaires. Nous n’avons trouvé aucun registre des lobbyistes aux Territoires du Nord-Ouest.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.7.t">Vote par appel nominal</dt>
+        <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
+        <dd data-i18n="lex.7.d">Un vote où le nom de chaque député·e et son choix sont consignés. Aux Territoires du Nord-Ouest, le greffe appelle les membres par leur circonscription, puis la présidence annonce le compte : pour, contre et abstentions. Le Hansard imprime le tout sous le titre « Recorded Vote ». C’est là que ce site lit les votes. La plupart des décisions se prennent sans cet appel.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.8.t">Votes and Proceedings (le registre des travaux)</dt>
+        <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
+        <dd data-i18n="lex.8.d">Le registre des travaux de la Chambre, jour de séance par jour de séance : ce qui a été <i>fait</i>, plutôt que ce qui a été <i>dit</i>. Ce site lit plutôt le Hansard, qui donne les noms à chaque vote nominatif.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.9.t">Hansard</dt>
+        <span class="lex-badge cat-votes" data-i18n="lexcat.votes">Votes</span>
+        <dd data-i18n="lex.9.d">La transcription de ce qui a été dit en Chambre, séance par séance. L’Assemblée la publie en Word et en PDF, en anglais.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.10.t">Leader du gouvernement à l’Assemblée</dt>
+        <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
+        <dd data-i18n="lex.10.d">La ou le ministre qui organise les travaux du gouvernement à l’Assemblée : quels projets de loi sont appelés et quand.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.11.t">Gouvernement de consensus</dt>
+        <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
+        <dd data-i18n="lex.11.d">La façon de gouverner des Territoires du Nord-Ouest. Il n’y a pas de partis : chaque personne est élue à titre individuel dans sa circonscription. Les 19 député·e·s élisent la présidence au scrutin secret et choisissent aussi la ou le premier ministre et les ministres. Celles et ceux qui ne sont ni ministres ni à la présidence s’appellent « Regular Members », les député·e·s ordinaires. Il n’y a donc ni opposition officielle ni ligne de parti.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.12.t">Ministre responsable de</dt>
+        <span class="lex-badge cat-pers" data-i18n="lexcat.pers">Personnes et rôles</span>
+        <dd data-i18n="lex.12.d">La ou le ministre qui a la charge d’un organisme ou d’un dossier précis, souvent en plus d’un ministère. Exemple : la Société d’énergie des Territoires du Nord-Ouest.</dd>
+      </div>
+      <div class="lexique-item">
+        <dt data-i18n="lex.13.t">Présence (%)</dt>
+        <span class="lex-badge cat-outils" data-i18n="lexcat.outils">Outils citoyens</span>
+<dd data-i18n="lex.pres.vide">La part des votes nominatifs auxquels une personne a répondu : pour, contre ou abstention, peu importe le sens. C’est un indicateur calculé par le site, pas une mesure officielle. Il n’est pas affiché pour l’instant : les votes ne sont pas encore relevés.</dd>
+      </div>
+    </dl>
+    </div>
+
+    <!-- Bande jaune « suggérer un terme » (maquette) — le canal de contact
+         existant est la page Facebook : pas de courriel inventé. -->
+
+    <div class="section-head" id="sec-apropos"><div><h2 data-i18n="h.apropos">D'où viennent ces données et comment aller plus loin</h2></div></div>
+
+    <div id="body-apropos">
+
+    <div class="bill">
+      <h3 data-i18n="apropos.sources.h">Sources publiques utilisées ici</h3>
+      <p style="font-size:13px; line-height:1.7; color:var(--slate);" data-i18n="apropos.sources.vide">
+        <b style="color:var(--ink)">Député·e·s, circonscriptions et ministres</b> — le <a href="https://www.ntlegislativeassembly.ca/file/chamber-seating-plan" target="_blank" rel="noopener">plan officiel de la Chambre</a>, lu le 23 décembre 2026. Les titres français des ministres sont traduits par DossierNWT.<br>
+        <b style="color:var(--ink)">Commissaire et bureaux indépendants</b> — le site officiel de chacun, ou la Gazette des Territoires du Nord-Ouest. Le lien est sur chaque fiche.<br>
+        <b style="color:var(--ink)">Projets de loi, votes et courriels</b> — aucune donnée pour l’instant. Le site de l’Assemblée limite les lectures automatiques et protège les courriels contre les robots.
+      </p>
+
+    </div>
+
+    </div>
+
+  </section>
+
+  <!-- MINISTRES & DÉPUTÉS -->
+  
+
+  <!-- PROJETS DE LOI -->
+  
+
+  <!-- VOTES -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+  <!-- N.-B. (Martin, 7 nov. 2026) : vue de l'abonnement retirée pour l'instant (à reprendre de DossierQuébec). -->
+
+  <!-- REPRÉSENTEZ VOTRE VILLE (Martin, 9 novembre 2026). Jusqu'ici la pastille « Villes »
+       envoyait vers le formulaire de DossierQuébec, avec une liste de villes québécoises :
+       DossierNWT a la sienne, avec douze municipalités et l'état de chacune, relevé le 23 déc. 2026.
+       Les textes vivent en double (.fr-txt / .en-txt) : c'est une page à part, qui ne sert
+       qu'ici, et scripts/build-en.js en tire la version anglaise. Le formulaire poste sur
+       /api/represente, qui envoie le tout par courriel. -->
+  
+
+  <!-- LES NOUVELLES LOIS (14 déc. 2026, repris de DossierQuébec) : scripts/build-nouvelles-lois.js. -->
+  
+
+
+  <!-- LEXIQUE (fusion : personnes, lexique, apropos) -->
+  
+
+  <!-- PAGE CACHÉE — la BD « l'idée derrière le site ». Aucun onglet n'y mène :
+       accessible seulement par le « et moi » du bas de page (à côté de
+       « Construit avec Claude »). goToTab('bd') fonctionne sans bouton d'onglet. -->
+  <!-- /mon-dossier : l'espace de la personne connectée, côté ASSEMBLÉE seulement (Martin,
+       22 sept. 2026 : « mes dossiers provincial et les villes doivent être complètement séparés »).
+       Les villes y ont leur section (#villes) depuis le 30 sept. 2026 ; avant, /mes-dossiers. Tout le contenu
+       est rempli par commun/dq.js (renderMonDossier) : rien de personnel n'est dans le HTML. -->
+  <!-- LES RÈGLES (Martin, 5 oct. 2026 : « on pourrait quasiment faire une page de ça… à côté de
+       Facebook »). Les règles de sources du site, écrites une fois pour être montrées à quelqu'un :
+       tout ce que les encadrés de méthode disent page par page, réuni. Lien dans le pied de page. -->
+  
+
+  <!-- N.-B. (Martin, 23 nov. 2026) : la page des bénévoles, ouverte par l'icône V de l'en-tête. -->
+  
+
+  <!-- LA PAGE 404 (Martin, 6 oct. 2026 : « faut une page drôle 404 », puis : avec le jaune et tout
+       le kit du site, « morte dans l'œuf », et pas de blanc sur noir). Vercel sert 404.html, avec le
+       code 404, pour toute adresse qui n'existe pas ; avant, c'était le message brut de l'hébergeur,
+       en anglais. Fabriquée comme les autres pages (scripts/build-section-pages.js, vue
+       « introuvable »), donc avec l'en-tête, le menu et le pied du site.
+       « Morte dans l'œuf » est le libellé des projets de loi jamais rendus plus loin que la
+       présentation. Le faux vote est ÉTIQUETÉ comme une blague : ce site n'invente jamais de donnée. -->
+  
+
+  <!-- L'ABONNEMENT FACULTATIF (retiré le 27 sept. 2026, remis le 21 oct. 2026). Le texte du site et
+       le suivi restent gratuits ; l'abonnement vend des outils en plus, aucun municipal. Chaque outil
+       porte son état : « Disponible » seulement s'il est réellement livré. La zone #abEtat (s'abonner,
+       gérer, annuler) est remplie par renderAbonnement (commun/dq.js) depuis /api/abonnement. -->
+
+  
+
+  
+
+</div>
+
+<!-- Footer maquette : texte à gauche (avec « construit avec Claude » suivi du
+     lien caché « et moi » vers la BD), liens texte en majuscules à droite. -->
+<footer>
+  <nav class="footer-nav" aria-label="Plan du site">
+    <a href="/" data-i18n="nav.apercu">Aperçu</a>
+    <a href="/ministres" data-i18n="nav.ministres">Ministres</a>
+    <a href="/projets-de-loi" data-i18n="nav.projets">Projets de loi</a>
+    <a href="/lexique" data-i18n="nav.lexique">Lexique</a>
+    <a href="/sources" data-i18n="fil.bd">Mises à jour du site</a>
+    <a href="/mon-dossier" data-i18n="nav.mondossier">Mon dossier</a>
+    <span class="footer-nav-villes"><span data-i18n="footer.villes">Villes :</span>
+      <a class="lienRtv" href="/represente-ta-ville">+ <span data-i18n="nav.rtv">Représentez votre ville</span></a>
+    </span>
+  </nav>
+  <div class="footer-inner">
+  <span class="footer-left-line"><span id="footerLeft">Site non officiel — informations publiées par l’Assemblée législative des Territoires du Nord-Ouest ·</span> <span id="footerRight">Une réalisation de</span> <a class="footer-etmoi" id="footerDafr" href="https://www.dafrsolution.com" target="_blank" rel="noopener">DAFR Solution</a></span>
+  <span class="footer-right-group">
+    <a class="footer-gh" href="/regles" data-i18n="footer.regles">Les règles</a>
+    <!-- N.-B. (Martin, 7 nov. 2026) : abonnement, café, flux RSS des abonné·e·s et crédit Flaticon retirés pour l'instant. -->
+    <a class="footer-gh" href="https://github.com/GrandFFormat/dossiernwt" target="_blank" rel="noopener" data-i18n="footer.source">Code source</a>
+  </span>
+  </div>
+</footer>
+
+<button id="backToTop" class="dq-remonter" aria-label="Remonter en haut" title="Remonter en haut" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/commun/apercu.js"></script>
+<script src="/commun/dq.js"></script>
+<!-- Vercel Web Analytics — sans cookie, sans donnée personnelle (donc pas de
+     bannière de consentement requise). Le script est servi automatiquement par
+     Vercel quand Web Analytics est activé dans le tableau de bord du projet. -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

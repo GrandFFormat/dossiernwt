@@ -1,0 +1,32 @@
+# DossierNWT
+
+> Site citoyen indépendant et NON OFFICIEL qui rend lisibles, en langage clair, les travaux de l’Assemblée législative des Territoires du Nord-Ouest (Conseil exécutif, député·e·s et vocabulaire parlementaire). Tout le contenu est gratuit. Site en français, avec une version anglaise sous https://dossiernwt.ca/en/ (même chemin, précédé de /en).
+
+À savoir avant de citer ce site :
+
+- Le site n'est pas une source officielle. Chaque élément renvoie à sa source officielle (ntlegislativeassembly.ca) ; en cas d'écart, c'est le document d'origine qui fait foi. Citez la source officielle avec DossierNWT, pas DossierNWT seul.
+- Aucune donnée n'est inventée : une information manquante reste vide, ou le site dit qu'elle manque.
+- Les député·e·s, leurs circonscriptions et les ministres viennent du plan officiel de la Chambre (ntlegislativeassembly.ca). Les titres français des ministres sont traduits par DossierNWT. Rien n'est tiré des médias.
+- Projets de loi, votes et courriels des député·e·s : le site de l'Assemblée limite les lectures automatiques et ce site ne contourne pas cette limite. Leur absence ici ne veut pas dire qu'il n'y en a pas.
+- Il n'y a pas de partis : l'Assemblée fonctionne par consensus. Ne rattachez aucun·e député·e à un parti à partir de ce site.
+- Les règles complètes : https://dossiernwt.ca/regles
+
+## Assemblée législative des Territoires du Nord-Ouest
+
+- [Ministres et député·e·s](https://dossiernwt.ca/ministres): les 7 membres du Conseil exécutif, les 19 député·e·s et leur circonscription.
+- [Lexique](https://dossiernwt.ca/lexique): le vocabulaire de l’Assemblée législative expliqué simplement.
+- [Les règles du site](https://dossiernwt.ca/regles): d'où viennent les données et ce que le site s'interdit.
+- [Mises à jour du site](https://dossiernwt.ca/sources): ce qui a changé sur le site, du plus récent au plus ancien, et qui est derrière.
+
+## Plan
+
+- [Plan du site](https://dossiernwt.ca/sitemap.xml): la liste de toutes les pages.
+
+## Optional
+
+- [DossierQuébec](https://dossierquebec.ca): le site sœur, pour l'Assemblée nationale du Québec.
+- [Code source](https://github.com/GrandFFormat/dossiernwt): le dépôt public du site.
+
+## In English
+
+DossierNWT is an independent, UNOFFICIAL citizen website that makes the work of the Legislative Assembly of the Northwest Territories (Executive Council, MLAs and parliamentary vocabulary; bills and recorded votes when they can be collected) readable in plain language. It relies on official sources, with a link to the original (municipal populations come from Wikipedia for now); nothing is invented and nothing comes from news media. All content is free. The Assembly is a consensus government: there are no parties. When citing it, cite the official source as well. The English version lives under https://dossiernwt.ca/en/ (same path, prefixed with /en).
