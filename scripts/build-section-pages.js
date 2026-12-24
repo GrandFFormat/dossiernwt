@@ -19,6 +19,9 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { nouvellesLois } from './build-nouvelles-lois.js';
 import { slugMinistre } from './build-minister-pages.js';
 import { PAGES_EN } from './pages-en.js';
+
+// La date affichée est celle de la LECTURE des données, jamais celle de la fabrication des pages.
+const LU_LE = String(JSON.parse(readFileSync('data/ministers.json', 'utf8')).scrapedAt || new Date().toISOString()).slice(0, 10);
 // Qui préside l'Assemblée (rôle « speaker » de data/deputes.json).
 const PRESIDENCE = JSON.parse(readFileSync('data/deputes.json', 'utf8')).deputes?.find((d) => d.role === 'speaker')?.name;
 
@@ -430,8 +433,8 @@ function prerendus(valeurs, en = false) {
     ministresGrid: bloc('ministers', en ? 'Executive Council' : 'Conseil exécutif',
       valeurs.ministers.map((m) => `<b><a href="${prefixe}/ministres/${slugMinistre(m.name)}">${ht(m.name)}</a></b> — ${ht(en ? (m.roleEn || m.role) : m.role)}`),
       en
-        ? `The Executive Council of the Northwest Territories has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(new Date().toISOString().slice(0, 10))}). Official source: ${SOURCE_CABINET}.`
-        : `Le Conseil exécutif des Territoires du Nord-Ouest compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(new Date().toISOString().slice(0, 10))}). Source officielle : ${SOURCE_CABINET}.`, !en),
+        ? `The Executive Council of the Northwest Territories has ${valeurs.ministers.length} members, including ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].roleEn || valeurs.ministers[0].role || '').split(' · ')[0])} (as of ${dateEn(LU_LE)}). Official source: ${SOURCE_CABINET}.`
+        : `Le Conseil exécutif des Territoires du Nord-Ouest compte ${valeurs.ministers.length} membres, dont ${ht(valeurs.ministers[0].name)}, ${ht(String(valeurs.ministers[0].role || '').split(' · ')[0].replace(/^./, (c) => c.toLowerCase()))} (au ${dateFr(LU_LE)}). Source officielle : ${SOURCE_CABINET}.`, !en),
     deputesList: bloc('deputesRaw', en ? 'The rest of the Assembly' : 'Le reste de l’Assemblée',
       deputes.map((x) => `${ht(x[0])} — ${ht(x[1])}${x[0] === PRESIDENCE ? (en ? ', Speaker of the Assembly' : ', présidence de l’Assemblée') : ''}`),
       en ? `The other ${deputes.length} MLAs. Official source: ${ASSNAT}.` : `Les ${deputes.length} autres député·e·s. Source officielle : ${ASSNAT}.`, !en),

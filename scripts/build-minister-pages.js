@@ -92,7 +92,8 @@ export function construirePagesMinistres() {
   const affiches = new Map(lire('data/site/bills.json', []).map((b) => [b.id, b]));
   const courrielDe = new Map(Object.entries(courriels).map(([k, v]) => [norm(k), v]));
   const ficheDe = new Map(lire('data/ministers.json', { ministers: [] }).ministers.map((x) => [norm(x.name), x.fiche]));
-  const auj = new Date().toISOString().slice(0, 10);
+  // La date affichée est celle de la LECTURE des données, jamais celle de la fabrication des pages.
+  const auj = String(lire('data/ministers.json', {}).scrapedAt || new Date().toISOString()).slice(0, 10);
 
   if (existsSync(DOSSIER)) for (const f of readdirSync(DOSSIER)) if (f.endsWith('.html')) rmSync(`${DOSSIER}/${f}`);
   mkdirSync(DOSSIER, { recursive: true });
