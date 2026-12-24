@@ -327,7 +327,7 @@ const translations = {
     'pers.7.desc':"Reviews refusals of access to information and privacy complaints. In office since November 23, 2020. A second five-year term began on November 23, 2025 (Northwest Territories Gazette, A-519-2025).",
     'pers.8.role':"Acting Languages Commissioner",
     'pers.8.desc':"Investigates breaches of the Official Languages Act, which recognizes eleven: Chipewyan, Cree, English, French, Gwich’in, Inuinnaqtun, Inuktitut, Inuvialuktun, North Slavey, South Slavey and Tłı̨chǫ. Acting since January 10, 2025.",
-    'apercu.incomplet':"<b>This site is incomplete for now.</b> The Legislative Assembly’s website limits automated reading. It refused our requests and we stopped them. Here you will find the 19 MLAs and the ministers, taken from the official Chamber seating plan, but not yet the bills, their summaries or the votes.",
+    'apercu.incomplet':"<b>This site is incomplete for now.</b> The Legislative Assembly’s website limits automated reading. It refused our requests and we stopped them. Here you will find the 19 MLAs and the ministers, taken from the official Chamber seating plan, but not yet the bills, their summaries or the votes. We have asked the Assembly for access and are waiting for a reply.",
     'hero.cta3':"The glossary →",
     'stat.deputes':"MLAs in the Assembly",
     'min.sansvotes':"Attendance at votes and sponsored bills: not collected yet.",
