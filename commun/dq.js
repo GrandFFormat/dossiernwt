@@ -175,6 +175,9 @@ const translations = {
     'h.votes':"Registre des votes",
     'h.compte':"Compte",
     
+    'absent.sur':"Journal", 'absent.h':"Pourquoi c’est différent ici",
+    'absent.p1':"Sur DossierAlberta, DossierNBrunswick et d’autres sites Dossier, cet endroit montre les dernières motions votées, résumées en une phrase.",
+    'absent.p2':"Aux Territoires du Nord-Ouest, le site de l’Assemblée limite la lecture par des robots. Il a refusé nos requêtes avant qu’on puisse lire les débats (dernier essai : 28 décembre 2026) et on a arrêté. L’Assemblée vote bel et bien des motions : elles se lisent sur son site.",
     'h.quoideneuf':"Quoi de neuf",
     'h.quoideneuf.sub':"Les dernières motions à l'Assemblée",
     'quoideneuf.fil':"Les 2 dernières semaines, du plus récent au plus ancien. Cliquez sur une motion pour voir sa source officielle.",
@@ -217,6 +220,9 @@ const translations = {
     'h.votes':"Vote registry",
     'h.compte':"Account",
     
+    'absent.sur':"Journal", 'absent.h':"Why it is different here",
+    'absent.p1':"On DossierAlberta, DossierNBrunswick and other Dossier sites, this space shows the latest motions voted on, each summed up in one sentence.",
+    'absent.p2':"In the Northwest Territories, the Assembly’s website limits reading by robots. It refused our requests before we could read the debates (last attempt: December 28, 2026) and we stopped. The Assembly does vote on motions: you can read them on its website.",
     'h.quoideneuf':"What's new",
     'h.quoideneuf.sub':"The latest motions in the Assembly",
     'h.lexique':"Parliamentary glossary",
